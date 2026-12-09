@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, Clock3, ClipboardList, GraduationCap, HeartHandshake, MapPin, ShieldCheck, Stethoscope } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, Clock3, ClipboardList, GraduationCap, HeartHandshake, MapPin, ShieldCheck, Stethoscope, Play } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -55,7 +55,10 @@ export function Portfolio() {
       <section className="section about-section" id="about">
         <div className="site-width about-grid">
           <div className="section-heading about-heading"><p className="eyebrow"><span className="eyebrow-line" />{t.about.eyebrow}</p><h2>{t.about.title}</h2><p>{t.about.copy}</p><div className="about-list">{t.about.details.map((item) => <div key={item}><span className="list-check"><Check size={14} /></span><span>{item}</span></div>)}</div></div>
-          <aside className="principle-card"><div className="principle-icon"><HeartHandshake size={22} /></div><p className="card-kicker">{t.about.eyebrow}</p><h3>{t.about.noteTitle}</h3><p>{t.about.note}</p><div className="card-index">01 <span>—</span> 03</div></aside>
+          <div className="about-aside-stack">
+            <aside className="principle-card"><div className="principle-icon"><HeartHandshake size={22} /></div><p className="card-kicker">{t.about.eyebrow}</p><h3>{t.about.noteTitle}</h3><p>{t.about.note}</p><div className="card-index">01 <span>—</span> 03</div></aside>
+            <figure className="recognition-card"><div className="recognition-photo"><Image src="/images/dr-ishrat-certificate.png" alt={t.certificate.imageAlt} fill sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 34vw" /></div><figcaption><span>{t.certificate.label}</span><strong>{t.certificate.caption}</strong><small>{t.certificate.role}</small></figcaption></figure>
+          </div>
         </div>
       </section>
 
@@ -71,6 +74,17 @@ export function Portfolio() {
         <div className="site-width approach-grid">
           <div className="section-heading approach-heading"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" />{t.approach.eyebrow}</p><h2>{t.approach.title}</h2><p>{t.approach.intro}</p><Link className="button button-light" href="/#contact">{t.nav.book}<ArrowRight size={16} /></Link></div>
           <div className="steps-list">{t.approach.steps.map((step) => <article className="step-item" key={step.number}><span className="step-number">{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><ArrowUpRight className="step-arrow" size={17} /></article>)}</div>
+        </div>
+      </section>
+
+      <section className="section interviews-section" id="interviews" aria-labelledby="interviews-title">
+        <div className="site-width">
+          <div className="section-heading centered-heading interviews-heading"><p className="eyebrow"><span className="eyebrow-line" />{t.interviews.eyebrow}<span className="eyebrow-line" /></p><h2 id="interviews-title">{t.interviews.title}</h2><p>{t.interviews.intro}</p></div>
+          <div className="interview-grid">{t.interviews.items.map((item) => <article className="interview-card" key={item.id}>
+            <div className="interview-player"><iframe src={`https://www.youtube-nocookie.com/embed/${item.id}`} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+            <div className="interview-copy"><span className="interview-channel"><Play size={13} fill="currentColor" />{item.channel}</span><h3>{item.title}</h3><p>{item.description}</p><a href={`https://youtu.be/${item.id}`} target="_blank" rel="noreferrer">{t.interviews.playLabel}<ArrowUpRight size={16} /></a></div>
+          </article>)}</div>
+          <p className="interview-disclaimer"><ShieldCheck size={17} />{t.interviews.disclaimer}</p>
         </div>
       </section>
 

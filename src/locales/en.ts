@@ -25,6 +25,12 @@ const en = {
     profileSourceLabel: "Profile published by BRB Hospitals",
     profileSourceUrl: "https://brbhospital.com/doctor-profile/58",
   },
+  certificate: {
+    label: "Certificate presentation",
+    caption: "With Dr. Chaitanyanand B. Koppiker",
+    role: "Oncoplastic Breast Surgeon",
+    imageAlt: "Prof. Dr. Ishrat Jahan receiving a certificate beside Dr. Chaitanyanand B. Koppiker",
+  },
   credentials: {
     degrees: "MBBS, FCPS (Surgery)",
     specialty: "General & Laparoscopic Surgery",
@@ -65,7 +71,7 @@ const en = {
     phoneNumber: "01711266312",
     closeLabel: "Close contact options",
   },
-  nav: { about: "About", services: "Care areas", approach: "Your care", articles: "Patient guides", faq: "FAQs", contact: "Contact", book: "Request an appointment", menu: "Open navigation", language: "বাংলা" },
+  nav: { about: "About", services: "Care areas", approach: "Your care", interviews: "Interviews", articles: "Patient guides", faq: "FAQs", contact: "Contact", book: "Request an appointment", menu: "Open navigation", language: "বাংলা" },
   hero: {
     eyebrow: "General & Laparoscopic Surgery · Breast Surgery",
     title: "Prof. Dr. Ishrat Jahan",
@@ -96,6 +102,18 @@ const en = {
       { number: "01", title: "Tell your story", text: "Share your concern, relevant history and what you hope to understand." },
       { number: "02", title: "Review the options", text: "Discuss examination findings, available choices and questions you may have." },
       { number: "03", title: "Agree on next steps", text: "Leave with a clearer plan, whether that means further assessment, treatment or follow-up." },
+    ],
+  },
+  interviews: {
+    eyebrow: "On video",
+    title: "Interviews & conversations",
+    intro: "Watch Prof. Dr. Ishrat Jahan discuss common surgical and breast-health topics in these YouTube sessions.",
+    playLabel: "Watch on YouTube",
+    disclaimer: "These videos provide general awareness and do not replace an individual medical assessment or advice from your own clinician.",
+    items: [
+      { id: "jcf5l7fkSDk", title: "Hernia: symptoms and treatment", channel: "YouTube interview", description: "A Bengali conversation about hernia symptoms and treatment." },
+      { id: "kMtjfdy-D_0", title: "Piles treatment and awareness | Aroggo Niketon (Episode 248) | Ekhon TV", channel: "Aroggo Niketon · Ekhon TV", description: "A discussion about piles treatment and awareness." },
+      { id: "INDR0VIOVsM", title: "Doctors Prescription | Breast cancer signs and care | RTV Lifestyle", channel: "RTV Lifestyle · RTV", description: "A Bengali discussion on breast cancer signs and awareness." },
     ],
   },
   articles: {

@@ -504,7 +504,6 @@ h1, h2, h3, p { margin-top: 0; }
   .header-actions { gap: 7px; }
   .theme-button { width: 34px; height: 34px; }
 }
-
 /* Verified surgeon profile and image-led specialty storytelling */
 .hero-copy h1 { max-width: 720px; font-size: clamp(54px, 5.6vw, 78px); line-height: 1.17; letter-spacing: -.045em; }
 .hero-credential-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }

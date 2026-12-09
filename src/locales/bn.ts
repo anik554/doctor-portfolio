@@ -115,7 +115,7 @@ const bn = {
     items: [
       { id: "jcf5l7fkSDk", title: "হার্নিয়া: লক্ষণ ও প্রতিকার", channel: "YouTube সাক্ষাৎকার", description: "হার্নিয়ার লক্ষণ ও চিকিৎসা নিয়ে বাংলায় আলোচনা।" },
       { id: "kMtjfdy-D_0", title: "পাইলস চিকিৎসা ও সচেতনতা | আরোগ্য নিকেতন (পর্ব ২৪৮) | Aroggo Niketon | Ekhon TV", channel: "আরোগ্য নিকেতন · Ekhon TV", description: "পাইলসের চিকিৎসা ও সচেতনতা নিয়ে আলোচনা।" },
-      { id: "INDR0VIOVsM", title: "Doctors Prescription | স্তন ক্যান্সারের লক্ষণ ও সচেতনতা | RTV Lifestyle", channel: "RTV Lifestyle · RTV", description: "স্তন ক্যান্সারের লক্ষণ ও সচেতনতা নিয়ে বাংলায় আলোচনা।" },
+      { id: "INDR0VIOVsM", title: "Doctors Prescription | ব্রেস্ট ক্যান্সারের লক্ষণ ও প্রতিকার | RTV Lifestyle | RTV", channel: "RTV Lifestyle · RTV", description: "স্তন ক্যান্সারের লক্ষণ ও সচেতনতা নিয়ে বাংলায় আলোচনা।" },
     ],
   },
   articles: {

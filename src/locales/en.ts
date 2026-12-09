@@ -113,7 +113,7 @@ const en = {
     items: [
       { id: "jcf5l7fkSDk", title: "Hernia: symptoms and treatment", channel: "YouTube interview", description: "A Bengali conversation about hernia symptoms and treatment." },
       { id: "kMtjfdy-D_0", title: "Piles treatment and awareness | Aroggo Niketon (Episode 248) | Ekhon TV", channel: "Aroggo Niketon · Ekhon TV", description: "A discussion about piles treatment and awareness." },
-      { id: "INDR0VIOVsM", title: "Doctors Prescription | Breast cancer signs and care | RTV Lifestyle", channel: "RTV Lifestyle · RTV", description: "A Bengali discussion on breast cancer signs and awareness." },
+      { id: "INDR0VIOVsM", title: "Doctors Prescription | Breast cancer symptoms and remedies | RTV Lifestyle | RTV", channel: "RTV Lifestyle · RTV", description: "A Bengali discussion on breast cancer signs and awareness." },
     ],
   },
   articles: {

@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Clip
 import { useLocale } from '@/components/locale-provider';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { AppointmentForm } from '@/components/appointment-form';
 
 const serviceIcons = [Stethoscope, ClipboardList, ShieldCheck, HeartHandshake];
 const trustIcons = [HeartHandshake, BookOpen, ShieldCheck];
@@ -80,7 +81,7 @@ export function Portfolio() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="site-width contact-grid"><div className="contact-intro"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" />{t.contact.eyebrow}</p><h2>{t.contact.title}</h2><p>{t.contact.intro}</p><div className="contact-details"><div className="contact-detail"><span className="contact-icon"><Mail size={18} /></span><div><small>{t.contact.emailLabel}</small><a href={`mailto:${t.doctor.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>{t.doctor.email}<ArrowUpRight size={14} /></a></div></div><div className="contact-detail"><span className="contact-icon"><MapPin size={18} /></span><div><small>{t.contact.locationLabel}</small><strong>{t.contact.location}</strong></div></div></div></div><aside className="contact-card"><span className="contact-card-mark"><Mail size={23} /></span><h3>{t.nav.book}</h3><p>{t.contact.response}</p><a className="button button-primary contact-button" href={`mailto:${t.doctor.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>{t.contact.button}<ArrowRight size={16} /></a></aside><p className="emergency-note"><ShieldCheck size={16} />{t.contact.emergency}</p></div>
+        <div className="site-width contact-grid"><div className="contact-intro"><p className="eyebrow eyebrow-light"><span className="eyebrow-line" />{t.contact.eyebrow}</p><h2>{t.contact.title}</h2><p>{t.contact.intro}</p><div className="contact-details"><div className="contact-detail"><span className="contact-icon"><Mail size={18} /></span><div><small>{t.contact.emailLabel}</small><a href={`mailto:${t.doctor.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`}>{t.doctor.email}<ArrowUpRight size={14} /></a></div></div><div className="contact-detail"><span className="contact-icon"><MapPin size={18} /></span><div><small>{t.contact.locationLabel}</small><strong>{t.contact.location}</strong></div></div></div></div><AppointmentForm /><p className="emergency-note"><ShieldCheck size={16} />{t.contact.emergency}</p></div>
       </section>
     </main>
     <SiteFooter />

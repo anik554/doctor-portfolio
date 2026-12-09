@@ -4,35 +4,55 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExte
 import { usePathname } from 'next/navigation';
 import { getContent, type Locale } from '@/src/locales';
 
+type Theme = 'light' | 'dark';
+
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  theme: Theme;
+  toggleTheme: () => void;
   content: ReturnType<typeof getContent>;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
-const STORAGE_KEY = 'doctor-locale';
-const CHANGE_EVENT = 'doctor-locale-change';
+const LOCALE_KEY = 'doctor-locale';
+const LOCALE_EVENT = 'doctor-locale-change';
+const THEME_KEY = 'doctor-theme';
+const THEME_EVENT = 'doctor-theme-change';
 
-function subscribe(onChange: () => void) {
-  window.addEventListener(CHANGE_EVENT, onChange);
-  window.addEventListener('storage', onChange);
-  return () => {
-    window.removeEventListener(CHANGE_EVENT, onChange);
-    window.removeEventListener('storage', onChange);
+function createSubscription(eventName: string) {
+  return (onChange: () => void) => {
+    window.addEventListener(eventName, onChange);
+    window.addEventListener('storage', onChange);
+    return () => {
+      window.removeEventListener(eventName, onChange);
+      window.removeEventListener('storage', onChange);
+    };
   };
 }
 
+const subscribeLocale = createSubscription(LOCALE_EVENT);
+const subscribeTheme = createSubscription(THEME_EVENT);
+
 function getSavedLocale(): Locale {
-  return window.localStorage.getItem(STORAGE_KEY) === 'bn' ? 'bn' : 'en';
+  return window.localStorage.getItem(LOCALE_KEY) === 'bn' ? 'bn' : 'en';
+}
+
+function getSavedTheme(): Theme {
+  return window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
 }
 
 function getServerLocale(): Locale {
   return 'en';
 }
 
+function getServerTheme(): Theme {
+  return 'light';
+}
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const locale = useSyncExternalStore(subscribe, getSavedLocale, getServerLocale);
+  const locale = useSyncExternalStore(subscribeLocale, getSavedLocale, getServerLocale);
+  const theme = useSyncExternalStore(subscribeTheme, getSavedTheme, getServerTheme);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -56,12 +76,22 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     if (twitterDescription) twitterDescription.content = descriptionText;
   }, [locale, pathname]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
   const setLocale = useCallback((nextLocale: Locale) => {
-    window.localStorage.setItem(STORAGE_KEY, nextLocale);
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    window.localStorage.setItem(LOCALE_KEY, nextLocale);
+    window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
-  const value = useMemo(() => ({ locale, setLocale, content: getContent(locale) }), [locale, setLocale]);
+  const toggleTheme = useCallback(() => {
+    window.localStorage.setItem(THEME_KEY, theme === 'light' ? 'dark' : 'light');
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, [theme]);
+
+  const value = useMemo(() => ({ locale, setLocale, theme, toggleTheme, content: getContent(locale) }), [locale, setLocale, theme, toggleTheme]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

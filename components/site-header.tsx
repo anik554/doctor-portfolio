@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
 
 export function SiteHeader() {
-  const { content: t, locale, setLocale } = useLocale();
+  const { content: t, locale, setLocale, theme, toggleTheme } = useLocale();
   const [open, setOpen] = useState(false);
   const nav = [
     { label: t.nav.about, href: '/#about' },
@@ -27,6 +27,9 @@ export function SiteHeader() {
           {nav.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
         </nav>
         <div className="header-actions">
+          <button className="theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'light' ? t.doctor.darkMode : t.doctor.lightMode} title={theme === 'light' ? t.doctor.darkMode : t.doctor.lightMode}>
+            {theme === 'light' ? <Moon size={19} /> : <Sun size={19} />}
+          </button>
           <button className="language-button" type="button" onClick={() => setLocale(locale === 'en' ? 'bn' : 'en')} aria-label={locale === 'en' ? t.doctor.switchToBengali : t.doctor.switchToEnglish}>
             <span className="language-dot" />{t.nav.language}
           </button>

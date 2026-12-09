@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { LocaleProvider } from '@/components/locale-provider';
+import { FloatingContact } from '@/components/floating-contact';
 import en from '@/src/locales/en';
 import '@fontsource/noto-sans-bengali/bengali-400.css';
 import '@fontsource/noto-sans-bengali/bengali-500.css';
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en">
     <body>
-      <LocaleProvider>{children}</LocaleProvider>
+      <LocaleProvider>{children}<FloatingContact /></LocaleProvider>
       {process.env.NODE_ENV === 'production' && <Analytics />}
     </body>
   </html>;

@@ -23,7 +23,7 @@ export function Portfolio() {
             <p className="eyebrow"><span className="eyebrow-line" />{t.hero.eyebrow}</p>
             <h1 id="hero-title">{t.hero.title}</h1>
             <p className="hero-intro">{t.hero.intro}</p>
-            <div className="hero-credential-pills"><span><GraduationCap size={16} />{t.credentials.degrees}</span><span><ShieldCheck size={16} />{t.credentials.training}</span></div>
+            <div className="hero-credential-pills"><span><GraduationCap size={16} />{t.credentials.degrees}</span><span><Stethoscope size={16} />{t.doctor.specialty}</span></div>
             <div className="hero-actions">
               <Link className="button button-primary" href="/#contact">{t.hero.primary}<ArrowRight size={17} aria-hidden="true" /></Link>
               <Link className="text-link" href="/#services">{t.hero.secondary}<ArrowDown size={16} aria-hidden="true" /></Link>
@@ -47,7 +47,7 @@ export function Portfolio() {
       <section className="credentials-band" aria-label={t.about.eyebrow}>
         <div className="credentials-grid site-width">
           <article className="credential-fact"><span className="credential-icon"><GraduationCap size={23} /></span><div><small>{t.credentials.degreeLabel}</small><strong>{t.credentials.degrees}</strong></div><span className="credential-index">01</span></article>
-          <article className="credential-fact"><span className="credential-icon"><ShieldCheck size={22} /></span><div><small>{t.credentials.trainingLabel}</small><strong>{t.credentials.training}</strong></div><span className="credential-index">02</span></article>
+          <article className="credential-fact"><span className="credential-icon"><Stethoscope size={22} /></span><div><small>{t.credentials.specialtyLabel}</small><strong>{t.credentials.specialty}</strong></div><span className="credential-index">02</span></article>
           <article className="credential-fact credential-fact-academic"><span className="credential-icon"><Building2 size={22} /></span><div><small>{t.credentials.academicLabel}</small><strong>{t.credentials.designation}</strong><span>{t.credentials.institution}</span></div><a href={t.doctor.profileSourceUrl} target="_blank" rel="noreferrer" aria-label={t.doctor.profileSourceLabel}><ArrowUpRight size={17} /></a></article>
         </div>
       </section>

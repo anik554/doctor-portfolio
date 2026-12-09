@@ -21,7 +21,7 @@ export function SiteHeader() {
       <div className="header-inner">
         <Link className="brand" href="/" aria-label={t.doctor.name} onClick={() => setOpen(false)}>
           <span className="brand-mark" aria-hidden="true">IJ</span>
-          <span className="brand-copy"><strong>{t.doctor.name}</strong><small>{t.doctor.specialty}</small></span>
+          <span className="brand-copy"><strong>{t.doctor.name}</strong><small>{t.doctor.tagline}</small></span>
         </Link>
         <nav className="desktop-nav" aria-label={t.doctor.navLabel}>
           {nav.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}

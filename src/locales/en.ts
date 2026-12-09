@@ -9,6 +9,7 @@ const en = {
     name: "Prof. Dr. Ishrat Jahan",
     role: "General & Laparoscopic Surgeon",
     specialty: "General & Laparoscopic Surgery",
+    tagline: "Surgical consultation & care",
     city: "Dhaka, Bangladesh",
     imageAlt: "Prof. Dr. Ishrat Jahan, General and Laparoscopic Surgeon",
     profileLabel: "PROFESSIONAL PROFILE",

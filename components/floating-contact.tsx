@@ -44,7 +44,7 @@ export function FloatingContact() {
         <ArrowUpRight size={17} className="floating-option-arrow" />
       </a>
     </section>
-    <button ref={triggerRef} className={`floating-contact-trigger${open ? ' is-open' : ''}`} type="button" aria-label={contact.triggerLabel} aria-expanded={open} aria-controls="floating-contact-panel" onClick={() => setOpen((value) => !value)}>
+    <button ref={triggerRef} className={`floating-contact-trigger${open ? ' is-open' : ''}`} type="button" aria-label={open ? contact.closeLabel : contact.triggerLabel} aria-expanded={open} aria-controls="floating-contact-panel" onClick={() => setOpen((value) => !value)}>
       <span className="floating-trigger-icon">{open ? <X size={22} /> : <MessageCircle size={23} />}</span>
       <span className="floating-trigger-label">{contact.triggerLabel}</span>
     </button>

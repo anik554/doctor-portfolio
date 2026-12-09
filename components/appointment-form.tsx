@@ -28,7 +28,7 @@ export function AppointmentForm() {
       `${t.contact.formLabels.date}: ${String(formData.get('date') || '—')}`,
       `${t.contact.formLabels.area}: ${String(formData.get('area') || '—')}`,
     ];
-    const mailto = `mailto:${t.doctor.email}?subject=${encodeURIComponent(t.contact.formSubject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const mailto = `mailto:${t.chamber.email}?subject=${encodeURIComponent(t.contact.formSubject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     window.location.href = mailto;
   }
 

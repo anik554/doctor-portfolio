@@ -23,7 +23,7 @@ export function Portfolio() {
             <p className="eyebrow"><span className="eyebrow-line" />{t.hero.eyebrow}</p>
             <h1 id="hero-title">{t.hero.title}</h1>
             <p className="hero-intro">{t.hero.intro}</p>
-            <div className="hero-credential-pills"><span><GraduationCap size={16} />{t.credentials.degrees}</span><span><Stethoscope size={16} />{t.doctor.specialty}</span></div>
+            <div className="hero-credential-pills"><span><GraduationCap size={16} />{t.credentials.degrees}</span><span><Stethoscope size={16} />{t.doctor.specialty}</span>{t.doctor.additionalSpecialties.map((specialty) => <span key={specialty}><ShieldCheck size={16} />{specialty}</span>)}</div>
             <div className="hero-actions">
               <Link className="button button-primary" href="/#contact">{t.hero.primary}<ArrowRight size={17} aria-hidden="true" /></Link>
               <Link className="text-link" href="/#services">{t.hero.secondary}<ArrowDown size={16} aria-hidden="true" /></Link>
@@ -36,7 +36,7 @@ export function Portfolio() {
               <div className="portrait-image">
                 <Image src="/dr_ishrat.jpeg" alt={t.doctor.imageAlt} fill priority sizes="(max-width: 760px) 88vw, 42vw" className="doctor-photo" />
               </div>
-              <div className="portrait-caption"><div><span className="caption-kicker">{t.hero.credential}</span><strong>{t.doctor.name}</strong><span>{t.doctor.role} · {t.doctor.city}</span></div><span className="portrait-seal"><Stethoscope size={20} /></span></div>
+              <div className="portrait-caption"><div><span className="caption-kicker">{t.hero.credential}</span><strong>{t.doctor.name}</strong><div className="portrait-training"><small>{t.credentials.trainingLabel}</small><div className="portrait-training-list">{t.credentials.training.map((item) => <span key={item}>{item}</span>)}</div></div></div><span className="portrait-seal"><Stethoscope size={20} /></span></div>
             </div>
             <div className="image-caption"><span className="caption-rule" />{t.hero.imageCaption}</div>
           </div>

@@ -763,3 +763,14 @@ h1, h2, h3, p { margin-top: 0; }
   .theme-button { width: 38px; min-width: 38px; height: 38px; }
   .menu-button { width: 40px; min-width: 40px; height: 40px; }
 }
+
+.portrait-caption > div { min-width: 0; }
+.portrait-training { display: grid; gap: 4px; }
+.portrait-training > small { color: var(--primary); font-size: 10px; font-weight: 700; }
+.portrait-training-list { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.portrait-training-list span { color: var(--ink-faint); font-size: 11px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .portrait-training > small { font-size: 10px; }
+  .portrait-training-list { display: grid; gap: 2px; }
+  .portrait-training-list span { font-size: 10px; }
+}

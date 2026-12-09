@@ -19,6 +19,8 @@ const LOCALE_KEY = 'doctor-locale';
 const LOCALE_EVENT = 'doctor-locale-change';
 const THEME_KEY = 'doctor-theme';
 const THEME_EVENT = 'doctor-theme-change';
+let volatileLocale: Locale = 'en';
+let volatileTheme: Theme = 'light';
 
 function createSubscription(eventName: string) {
   return (onChange: () => void) => {
@@ -35,11 +37,23 @@ const subscribeLocale = createSubscription(LOCALE_EVENT);
 const subscribeTheme = createSubscription(THEME_EVENT);
 
 function getSavedLocale(): Locale {
-  return window.localStorage.getItem(LOCALE_KEY) === 'bn' ? 'bn' : 'en';
+  try {
+    const saved = window.localStorage.getItem(LOCALE_KEY);
+    if (saved === 'en' || saved === 'bn') volatileLocale = saved;
+  } catch {
+    // Keep the in-memory choice when browser storage is unavailable.
+  }
+  return volatileLocale;
 }
 
 function getSavedTheme(): Theme {
-  return window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') volatileTheme = saved;
+  } catch {
+    // Keep the in-memory choice when browser storage is unavailable.
+  }
+  return volatileTheme;
 }
 
 function getServerLocale(): Locale {
@@ -82,12 +96,23 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
-    window.localStorage.setItem(LOCALE_KEY, nextLocale);
+    volatileLocale = nextLocale;
+    try {
+      window.localStorage.setItem(LOCALE_KEY, nextLocale);
+    } catch {
+      // The locale still updates for this session without persistent storage.
+    }
     window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
   const toggleTheme = useCallback(() => {
-    window.localStorage.setItem(THEME_KEY, theme === 'light' ? 'dark' : 'light');
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    volatileTheme = nextTheme;
+    try {
+      window.localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // The theme still updates for this session without persistent storage.
+    }
     window.dispatchEvent(new Event(THEME_EVENT));
   }, [theme]);
 

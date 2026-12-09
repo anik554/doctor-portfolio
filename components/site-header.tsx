@@ -21,7 +21,7 @@ export function SiteHeader() {
       <div className="header-inner">
         <Link className="brand" href="/" aria-label={t.doctor.name} onClick={() => setOpen(false)}>
           <span className="brand-mark" aria-hidden="true">IJ</span>
-          <span className="brand-copy"><strong>{t.doctor.name}</strong><small>{t.doctor.specialty}</small></span>
+          <span className="brand-copy"><strong>{t.doctor.name}</strong><small>{t.doctor.tagline}</small></span>
         </Link>
         <nav className="desktop-nav" aria-label={t.doctor.navLabel}>
           {nav.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
@@ -34,7 +34,7 @@ export function SiteHeader() {
             <span className="language-dot" />{t.nav.language}
           </button>
           <Link className="header-cta" href="/#contact">{t.nav.book}<ArrowUpRight size={15} aria-hidden="true" /></Link>
-          <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-label={t.nav.menu} aria-expanded={open} aria-controls="mobile-nav">
+          <button className="menu-button" type="button" onClick={() => setOpen((current) => !current)} aria-label={t.nav.menu} aria-expanded={open} aria-controls="mobile-nav">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>

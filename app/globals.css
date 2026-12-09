@@ -267,7 +267,7 @@ h1, h2, h3, p { margin-top: 0; }
   .button { min-height: 46px; padding-inline: 15px; font-size: 11px; }
   .hero-note { margin-top: 22px; align-items: flex-start; font-size: 10px; line-height: 1.6; }
   .note-check { margin-top: 1px; }
-  .hero-visual { width: min(100%, 380px); align-self: center; }
+  .hero-visual { width: min(calc(100% + 20px), 440px); max-width: 440px; align-self: center; }
   .portrait-image { height: min(103vw, 410px); }
   .hero-bottom { padding: 15px 0; font-size: 8px; }
   .hero-scroll { font-size: 7px; }

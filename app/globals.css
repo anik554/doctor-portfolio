@@ -714,3 +714,14 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .about-heading > p:not(.eyebrow) { max-width: 660px; font-size: 16px; line-height: 1.95; }
 @media (max-width: 600px) { .about-heading > p:not(.eyebrow) { font-size: 15px; line-height: 1.9; } }
+
+/* Soft local illustration grounds the surgeon conversation card without compromising contrast. */
+.principle-card {
+  background-color: var(--card-muted);
+  background-image:
+    linear-gradient(100deg, var(--card-muted) 0%, color-mix(in srgb, var(--card-muted) 94%, transparent) 43%, color-mix(in srgb, var(--card-muted) 68%, transparent) 100%),
+    url('/images/general-surgery-illustration.jpg');
+  background-position: center, 68% center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}

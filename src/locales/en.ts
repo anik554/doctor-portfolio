@@ -9,6 +9,7 @@ const en = {
     name: "Prof. Dr. Ishrat Jahan",
     role: "General & Laparoscopic Surgeon",
     specialty: "General & Laparoscopic Surgery",
+    additionalSpecialties: ["Oncoplastic Breast Surgeon", "Laser Proctologist"],
     tagline: "Surgical consultation & care",
     city: "Dhaka, Bangladesh",
     imageAlt: "Prof. Dr. Ishrat Jahan, General and Laparoscopic Surgeon",
@@ -27,6 +28,8 @@ const en = {
   credentials: {
     degrees: "MBBS, FCPS (Surgery)",
     specialty: "General & Laparoscopic Surgery",
+    trainingLabel: "Trained in",
+    training: ["Advanced Breast Surgery (Thailand)", "Oncoplastic Breast Surgeon (India)"],
     designation: "Professor, Department of Surgery",
     institution: "Sir Salimullah Medical College & Mitford Hospital",
     degreeLabel: "Qualifications",

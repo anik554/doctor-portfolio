@@ -12,6 +12,7 @@ export function SiteHeader() {
     { label: t.nav.about, href: '/#about' },
     { label: t.nav.services, href: '/#services' },
     { label: t.nav.approach, href: '/#approach' },
+    { label: t.nav.interviews, href: '/#interviews' },
     { label: t.nav.articles, href: '/#articles' },
     { label: t.nav.faq, href: '/#faq' },
   ];

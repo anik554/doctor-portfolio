@@ -18,6 +18,8 @@ const en = {
     navLabel: "Main navigation",
     switchToBengali: "Switch language to Bengali",
     switchToEnglish: "Switch language to English",
+    darkMode: "Switch to dark mode",
+    lightMode: "Switch to light mode",
     missingArticle: "This guide is not available.",
   },
   nav: { about: "About", services: "Care areas", approach: "Your care", articles: "Patient guides", faq: "FAQs", contact: "Contact", book: "Request an appointment", menu: "Open navigation", language: "বাংলা" },
@@ -73,6 +75,7 @@ const en = {
   },
   contact: {
     eyebrow: "Get in touch", title: "Let’s find the right next step.", intro: "For appointments, current consultation details or general enquiries, contact the practice by email. Please do not send urgent or highly sensitive medical information by email.", emailLabel: "Email the practice", locationLabel: "Practice location", location: "Dhaka, Bangladesh", response: "Please confirm appointment availability and location directly with the practice.", mailSubject: "Appointment enquiry — Prof. Dr. Ishrat Jahan", button: "Send an email", emergency: "For urgent medical concerns, contact local emergency services or go to the nearest emergency department.",
+    formTitle: "Request a consultation", formIntro: "Share your contact details and a preferred date. The practice will confirm availability.", formName: "Your full name", formContact: "Phone or email", formDate: "Preferred date", formArea: "What would you like to discuss?", formAreaPlaceholder: "Choose a consultation area", formSubmit: "Prepare appointment request", formPrivacy: "Please do not include medical records or sensitive health details in this request.", formNamePlaceholder: "e.g. Samira Ahmed", formContactPlaceholder: "Your phone number or email", formSent: "Your email app should open with your request ready to send. If it does not, email the practice directly.", formRequired: "Please complete your name and contact details.", formSubject: "Appointment request", formLabels: { name: "Name", contact: "Contact", date: "Preferred date", area: "Consultation area" },
   },
   footer: { short: "Surgical consultation and patient information in Dhaka, Bangladesh.", links: "Explore", contact: "Contact", disclaimer: "Information on this website is for general education and does not replace professional medical advice, diagnosis or treatment.", rights: "All rights reserved." },
 } as const;

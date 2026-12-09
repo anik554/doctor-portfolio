@@ -34,7 +34,7 @@ export function SiteHeader() {
             <span className="language-dot" />{t.nav.language}
           </button>
           <Link className="header-cta" href="/#contact">{t.nav.book}<ArrowUpRight size={15} aria-hidden="true" /></Link>
-          <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-label={t.nav.menu} aria-expanded={open} aria-controls="mobile-nav">
+          <button className="menu-button" type="button" onClick={() => setOpen((current) => !current)} aria-label={t.nav.menu} aria-expanded={open} aria-controls="mobile-nav">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
